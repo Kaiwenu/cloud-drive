@@ -9,6 +9,11 @@ cors:
   allowed-headers: "*"
   exposed-headers: "*"
 
+aws:
+  region: US_EAST_1
+  s3:
+    buckets:
+      customer: fs-kaicheng-customer-test
 management:
   endpoints:
     web:
