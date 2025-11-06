@@ -57,21 +57,23 @@ public class CustomerController {
     }
 
     @PostMapping(
-            value = "{cutstomerId}/profile-image",
+            value = "{customerId}/profile-image",
             consumes = MediaType.MULTIPART_FORM_DATA_VALUE
     )
     public void uploadCustomerProfileImage(
-            @PathVariable("customerID") Integer customerId,
+            @PathVariable("customerId") Integer customerId,
             @RequestParam("file") MultipartFile file) {
         customerService.uploadCustomerProfileImage(customerId, file);
 
     }
 
-    @GetMapping("{cutstomerId}/profile-image")
-    public void uploadCustomerProfileImage(
-            @PathVariable("customerID") Integer customerId) {
-        customerService.getCustomerProfileImage(customerId);
+    @GetMapping(value = "{customerId}/profile-image",
+    produces = MediaType.IMAGE_JPEG_VALUE)
+    public byte[] getCustomerProfileImage(
+            @PathVariable("customerId") Integer customerId) {
+        return customerService.getCustomerProfileImage(customerId);
 
     }
+
 
 }
