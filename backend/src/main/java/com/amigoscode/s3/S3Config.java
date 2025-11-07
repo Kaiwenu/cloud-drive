@@ -5,11 +5,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.s3.S3Client;
-//import software.amazon.awssdk.http.apache.ApacheHttpClient;
-
-import software.amazon.awssdk.http.apache.ApacheHttpClient;
-import software.amazon.awssdk.services.s3.S3Client;
-import java.time.Duration;
 
 @Configuration
 public class S3Config {
@@ -17,19 +12,17 @@ public class S3Config {
     @Value("${aws.region}")
     private String awsRegion;
 
+    @Value("${aws.s3.mock}")
+    private boolean mock;
+
     @Bean
     public S3Client s3Client() {
-        S3Client client = S3Client.builder()
-                .httpClient(ApacheHttpClient.builder().build())
-                .region(Region.US_EAST_1)
+        if (mock) {
+            return new FakeS3();
+        }
+        return S3Client.builder()
+                .region(Region.of(awsRegion))
                 .build();
-
-//        S3Client s3Client = S3Client   // Singleton: Use the s3Client for all requests.
-//                .builder()
-//                .httpClientBuilder(ApacheHttpClient.builder()
-//                        .maxConnections(100)
-//                        .connectionTimeout(Duration.ofSeconds(5))
-//                ).build();
-        return client;
     }
+
 }

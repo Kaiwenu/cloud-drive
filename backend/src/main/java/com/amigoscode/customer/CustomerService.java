@@ -5,7 +5,7 @@ import com.amigoscode.exception.RequestValidationException;
 import com.amigoscode.exception.ResourceNotFoundException;
 import com.amigoscode.s3.S3Buckets;
 import com.amigoscode.s3.S3Service;
-import org.aspectj.weaver.ast.Var;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -27,7 +27,9 @@ public class CustomerService {
 
     public CustomerService(@Qualifier("jdbc") CustomerDao customerDao,
                            CustomerDTOMapper customerDTOMapper,
-                           PasswordEncoder passwordEncoder, S3Service s3Service, S3Buckets s3Buckets) {
+                           PasswordEncoder passwordEncoder,
+                           S3Service s3Service,
+                           S3Buckets s3Buckets) {
         this.customerDao = customerDao;
         this.customerDTOMapper = customerDTOMapper;
         this.passwordEncoder = passwordEncoder;
@@ -71,12 +73,11 @@ public class CustomerService {
     }
 
     public void deleteCustomerById(Integer customerId) {
-        checkIfCustomerExistsorThrow(customerId);
-
+        checkIfCustomerExistsOrThrow(customerId);
         customerDao.deleteCustomerById(customerId);
     }
 
-    private void checkIfCustomerExistsorThrow(Integer customerId) {
+    private void checkIfCustomerExistsOrThrow(Integer customerId) {
         if (!customerDao.existsCustomerById(customerId)) {
             throw new ResourceNotFoundException(
                     "customer with id [%s] not found".formatted(customerId)
@@ -123,19 +124,17 @@ public class CustomerService {
 
     public void uploadCustomerProfileImage(Integer customerId,
                                            MultipartFile file) {
-        checkIfCustomerExistsorThrow(customerId);
+        checkIfCustomerExistsOrThrow(customerId);
         String profileImageId = UUID.randomUUID().toString();
         try {
-
             s3Service.putObject(
                     s3Buckets.getCustomer(),
                     "profile-images/%s/%s".formatted(customerId, profileImageId),
                     file.getBytes()
             );
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException("failed to upload profile image", e);
         }
-        //TODO: store imageid to db
         customerDao.updateCustomerProfileImageId(profileImageId, customerId);
     }
 
@@ -145,9 +144,10 @@ public class CustomerService {
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "customer with id [%s] not found".formatted(customerId)
                 ));
-        // TODO: Check if profileImageID is empty or null
-        if (customer.profileImageId().isBlank()) {
-            throw new ResourceNotFoundException("customer profile image with id [%s] profile image not found".formatted(customerId));
+
+        if (StringUtils.isBlank(customer.profileImageId())) {
+            throw new ResourceNotFoundException(
+                    "customer with id [%s] profile image not found".formatted(customerId));
         }
 
         byte[] profileImage = s3Service.getObject(
@@ -156,6 +156,5 @@ public class CustomerService {
         );
         return profileImage;
     }
-
 }
 

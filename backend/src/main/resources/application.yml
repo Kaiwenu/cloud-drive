@@ -10,10 +10,12 @@ cors:
   exposed-headers: "*"
 
 aws:
-  region: US_EAST_1
+  region: eu-west-1
   s3:
+    mock: true
     buckets:
-      customer: fs-kaicheng-customer-test
+      customer: fs-amigoscode-customer-test
+
 management:
   endpoints:
     web:
@@ -35,7 +37,6 @@ spring:
     show-sql: true
   main:
     web-application-type: servlet
-
   servlet:
     multipart:
       max-file-size: 10MB

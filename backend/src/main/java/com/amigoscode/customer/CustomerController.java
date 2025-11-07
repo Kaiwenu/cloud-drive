@@ -64,16 +64,15 @@ public class CustomerController {
             @PathVariable("customerId") Integer customerId,
             @RequestParam("file") MultipartFile file) {
         customerService.uploadCustomerProfileImage(customerId, file);
-
     }
 
-    @GetMapping(value = "{customerId}/profile-image",
-    produces = MediaType.IMAGE_JPEG_VALUE)
+    @GetMapping(
+            value = "{customerId}/profile-image",
+            produces = MediaType.IMAGE_JPEG_VALUE
+    )
     public byte[] getCustomerProfileImage(
             @PathVariable("customerId") Integer customerId) {
         return customerService.getCustomerProfileImage(customerId);
-
     }
-
 
 }

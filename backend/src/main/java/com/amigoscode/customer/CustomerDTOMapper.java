@@ -22,7 +22,6 @@ public class CustomerDTOMapper implements Function<Customer, CustomerDTO> {
                         .collect(Collectors.toList()),
                 customer.getUsername(),
                 customer.getProfileImageId()
-
         );
     }
 }

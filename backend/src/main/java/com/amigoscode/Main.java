@@ -30,22 +30,22 @@ public class Main {
             S3Service s3Service,
             S3Buckets s3Buckets) {
         return args -> {
-          createRandomCustomer(customerRepository, passwordEncoder);
-//            testBucketUploadAndDownload(s3Service, s3Buckets);
-
+            createRandomCustomer(customerRepository, passwordEncoder);
+            // testBucketUploadAndDownload(s3Service, s3Buckets);
         };
     }
 
-    private static void testBucketUploadAndDownload(S3Service s3Service, S3Buckets s3Buckets) {
+    private static void testBucketUploadAndDownload(S3Service s3Service,
+                                                    S3Buckets s3Buckets) {
         s3Service.putObject(
                 s3Buckets.getCustomer(),
-                "foo/bar.txt",
+                "foo/bar/jamila",
                 "Hello World".getBytes()
         );
 
         byte[] obj = s3Service.getObject(
                 s3Buckets.getCustomer(),
-                "foo/bar.txt"
+                "foo/bar/jamila"
         );
 
         System.out.println("Hooray: " + new String(obj));

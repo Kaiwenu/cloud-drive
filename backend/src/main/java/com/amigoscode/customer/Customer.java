@@ -19,7 +19,7 @@ import java.util.Objects;
                         columnNames = "email"
                 ),
                 @UniqueConstraint(
-                        name = "customer_image_id_unique",
+                        name = "profile_image_id_unique",
                         columnNames = "profileImageId"
                 )
         }
@@ -90,8 +90,8 @@ public class Customer implements UserDetails {
                     Integer age,
                     Gender gender,
                     String profileImageId) {
-        this(id, name, email, password, age, gender);
-        this.profileImageId = profileImageId;
+       this(id, name, email, password, age, gender);
+       this.profileImageId = profileImageId;
     }
 
     public Customer(String name,
@@ -191,6 +191,7 @@ public class Customer implements UserDetails {
 
     @Override
     public boolean equals(Object o) {
+        if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Customer customer = (Customer) o;
         return Objects.equals(id, customer.id) && Objects.equals(name, customer.name) && Objects.equals(email, customer.email) && Objects.equals(age, customer.age) && gender == customer.gender && Objects.equals(password, customer.password) && Objects.equals(profileImageId, customer.profileImageId);
