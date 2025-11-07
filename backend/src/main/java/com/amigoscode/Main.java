@@ -26,7 +26,9 @@ public class Main {
     @Bean
     CommandLineRunner runner(
             CustomerRepository customerRepository,
-            PasswordEncoder passwordEncoder) {
+            PasswordEncoder passwordEncoder,
+            S3Service s3Service,
+            S3Buckets s3Buckets) {
         return args -> {
             createRandomCustomer(customerRepository, passwordEncoder);
             // testBucketUploadAndDownload(s3Service, s3Buckets);

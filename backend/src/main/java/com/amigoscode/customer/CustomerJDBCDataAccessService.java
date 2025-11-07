@@ -47,7 +47,7 @@ public class CustomerJDBCDataAccessService implements CustomerDao {
                 INSERT INTO customer(name, email, password, age, gender)
                 VALUES (?, ?, ?, ?, ?)
                 """;
-        int result = jdbcTemplate.update(
+        jdbcTemplate.update(
                 sql,
                 customer.getName(),
                 customer.getEmail(),
@@ -56,7 +56,6 @@ public class CustomerJDBCDataAccessService implements CustomerDao {
                 customer.getGender().name()
         );
 
-        System.out.println("insertCustomer result " + result);
     }
 
     @Override
