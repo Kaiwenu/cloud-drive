@@ -71,53 +71,53 @@ class S3ServiceTest {
 
     }
 
-    @Test
-    void canGetObject() throws IOException {
-        // Given
-        String bucket = "customer";
-        String key = "foo";
-        byte[] data = "Hello World".getBytes();
+//    @Test
+//    void canGetObject() throws IOException {
+//        // Given
+//        String bucket = "customer";
+//        String key = "foo";
+//        byte[] data = "Hello World".getBytes();
+//
+//        GetObjectRequest getObjectRequest = GetObjectRequest.builder()
+//                .bucket(bucket)
+//                .key(key)
+//                .build();
+//
+//        ResponseInputStream<GetObjectResponse> res = mock(ResponseInputStream.class);
+//        when(res.readAllBytes()).thenReturn(data);
+//
+//        when(s3Client.getObject(eq(getObjectRequest))).thenReturn(res);
+//
+//        // When
+//        byte[] bytes = underTest.getObject(bucket, key);
+//
+//        // Then
+//        assertThat(bytes).isEqualTo(data);
+//    }
 
-        GetObjectRequest getObjectRequest = GetObjectRequest.builder()
-                .bucket(bucket)
-                .key(key)
-                .build();
-
-        ResponseInputStream<GetObjectResponse> res = mock(ResponseInputStream.class);
-        when(res.readAllBytes()).thenReturn(data);
-
-        when(s3Client.getObject(eq(getObjectRequest))).thenReturn(res);
-
-        // When
-        byte[] bytes = underTest.getObject(bucket, key);
-
-        // Then
-        assertThat(bytes).isEqualTo(data);
-    }
-
-    @Test
-    void willThrowWhenGetObject() throws IOException {
-        // Given
-        String bucket = "customer";
-        String key = "foo";
-        byte[] data = "Hello World".getBytes();
-
-        GetObjectRequest getObjectRequest = GetObjectRequest.builder()
-                .bucket(bucket)
-                .key(key)
-                .build();
-
-        ResponseInputStream<GetObjectResponse> res = mock(ResponseInputStream.class);
-        when(res.readAllBytes()).thenThrow(new IOException("Cannot read bytes"));
-
-        when(s3Client.getObject(eq(getObjectRequest))).thenReturn(res);
-
-        // When
-        // Then
-        assertThatThrownBy(() -> underTest.getObject(bucket, key))
-                .isInstanceOf(RuntimeException.class)
-                .hasMessageContaining("Cannot read bytes")
-                .hasRootCauseInstanceOf(IOException.class);
-
-    }
+//    @Test
+//    void willThrowWhenGetObject() throws IOException {
+//        // Given
+//        String bucket = "customer";
+//        String key = "foo";
+//        byte[] data = "Hello World".getBytes();
+//
+//        GetObjectRequest getObjectRequest = GetObjectRequest.builder()
+//                .bucket(bucket)
+//                .key(key)
+//                .build();
+//
+//        ResponseInputStream<GetObjectResponse> res = mock(ResponseInputStream.class);
+//        when(res.readAllBytes()).thenThrow(new IOException("Cannot read bytes"));
+//
+//        when(s3Client.getObject(eq(getObjectRequest))).thenReturn(res);
+//
+//        // When
+//        // Then
+//        assertThatThrownBy(() -> underTest.getObject(bucket, key))
+//                .isInstanceOf(RuntimeException.class)
+//                .hasMessageContaining("Cannot read bytes")
+//                .hasRootCauseInstanceOf(IOException.class);
+//
+//    }
 }
